@@ -136,6 +136,8 @@ $secPrefixCat = [ordered]@{
 $secCatOverride = @{
   # The company's own dispatch, not something taken off an enemy.
   'letter-to-queen-galfrey' = 'The Company'
+  # Harlock's own proposal to the city council, posted by his player.
+  'letter-proposal-of-alliance-and-mutual-support' = 'The Company'
 }
 $secrets = New-Object System.Collections.ArrayList
 $secdir = Join-Path $root 'secrets'
