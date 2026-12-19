@@ -68,12 +68,14 @@ foreach ($b in $books) {
     # per-chapter markers: epilogue flag, explicit date override, and the first italic subtitle
     $sub = ''
     $isEpi = $false
+    $isPro = $false
     $dateExplicit = ''
     $inFrom = 0; $inTo = 0; $inApprox = $false
     $cover = ''
     foreach ($l in $block) {
       $t = $l.Trim()
       if ($t -match '^<!--\s*epilogue\s*-->$') { $isEpi = $true }
+      elseif ($t -match '^<!--\s*prologue\s*-->$') { $isPro = $true }
       elseif ($t -match '^<!--\s*cover:\s*(\S+?)\s*-->$') { $cover = $matches[1] }
       elseif ($t -match '^<!--\s*date:\s*(.+?)\s*-->$') { $dateExplicit = $matches[1] }
       elseif ($t -match '^<!--\s*inworld:\s*(approx\s+)?(\d+)\s+([A-Za-z]+)\s+(\d+)(?:\s+to\s+(\d+)\s+([A-Za-z]+)\s+(\d+))?\s*-->$') {
@@ -86,11 +88,12 @@ foreach ($b in $books) {
     }
     if ($inFrom -eq 0) { Write-Warning ("No <!-- inworld: --> marker on '{0}' -- it will not appear on the Timeline." -f $title) }
     if ($isEpi) { $num = ''; $label = 'Epilogue' }
+    elseif ($isPro) { $num = ''; $label = 'Prologue' }
     else { $chapNum++; $num = To-Roman $chapNum; $label = 'Chapter ' + $num }
     # real-world play date: explicit <!-- date --> override, else parsed from the chapter text
     $date = if ($dateExplicit) { $dateExplicit } else { Get-PlayDate ($block -join "`n") }
     # md with the fathom/epilogue/date/inworld comments stripped, for rendering
-    $md = (($block | Where-Object { $_ -notmatch '^\s*<!--\s*(fathom|epilogue|date|inworld|cover)' }) -join "`n").Trim()
+    $md = (($block | Where-Object { $_ -notmatch '^\s*<!--\s*(fathom|epilogue|prologue|date|inworld|cover)' }) -join "`n").Trim()
     # share-card plate: explicit <!-- cover: --> marker, else the chapter's first image
     if (-not $cover -and $md -match '!\[[^\]]*\]\((images/[^)\s]+)\)') { $cover = $matches[1] }
     # share-card teaser: the first prose paragraph
@@ -318,7 +321,7 @@ foreach ($c in $all) {
   $slug = To-Slug $c.title
   $target = "$($SITE)#/read/$($c.id)"
   $ttl = HtmlEsc $c.title
-  $where = if ($c.isEpilogue) { "Book $($c.book), Epilogue" } else { "Book $($c.book), $($c.label)" }
+  $where = "Book $($c.book), $($c.label)"
   $desc = $c.teaser
   if ($desc.Length -gt 240) { $desc = $desc.Substring(0, 237).TrimEnd() + '...' }
   $desc = HtmlEsc $desc
