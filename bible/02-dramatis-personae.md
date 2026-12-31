@@ -37,6 +37,10 @@ The twenty who marched west out of Drezen's gate on the 27th of Lamashan, 4713, 
 
 - **Tobias Runt** — human master carpenter of forty-four, Kenabres; lost workshop, tools and wife in the city's fall. Practical, undramatic, the expedition's de facto project manager.
 - **Fenna Tusk** — half-orc girl of seventeen, born in occupied Drezen; boundless, loyal, self-appointed assistant to Cornelia Dewfoot.
+- **Clem Norvis** — keeps the gap in the wall at Rabiah’s compound with a longsword and a heavy crossbow; one of the few there who can really fight.
+- **Lysa Hawthorn** — soldier of twenty-eight who drills the Redeemers in the mornings.
+- **Dessa Vayne** — girl of fifteen who runs the Redeemers’ cook fire.
+- **Perrin Vask** — lad of nineteen with a gift for animals; keeps the Redeemers’ beasts.
 
 *Jeskar's hunters — see **Followers of Erastil** below*
 
